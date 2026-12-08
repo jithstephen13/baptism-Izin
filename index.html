@@ -24,8 +24,46 @@ input,select,textarea{font:inherit;font-size:16px}
 input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid #7a1416;outline-offset:2px}
 </style>
 <style>#mnav[hidden]{display:none!important}</style>
+<style>
+#welcome{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#f4f2ee;background:#1c0d0e;overflow:hidden;transition:opacity .8s ease,visibility .8s ease}
+#welcome::before{content:"";position:absolute;inset:-40px;background:url(assets/hero.jpg) center/cover no-repeat;filter:blur(14px);-webkit-filter:blur(14px);transform:scale(1.05)}
+#welcome::after{content:"";position:absolute;inset:0;background:rgba(28,13,14,0.62)}
+#welcome>div{position:relative;z-index:1}
+#welcome.gone{opacity:0;visibility:hidden}
+.btns{margin-top:clamp(28px,5vw,44px);display:flex;align-items:stretch;justify-content:center;gap:clamp(14px,4vw,48px)}
+.ev{flex:1 1 0;min-width:0;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vw,14px)}
+.ev .k{margin:0;font-family:'Inter',sans-serif;font-size:clamp(9px,1.2vw,12px);letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.ev .nm{margin:0;font-family:'Allison',cursive;font-weight:400;font-size:clamp(40px,8vw,92px);line-height:.95}
+.ev .btn-open{margin-top:auto}
+.vr{width:1px;align-self:stretch;background:rgba(255,255,255,.45)}
+@media(max-width:600px){.btns{flex-direction:column;align-items:center;gap:22px}.ev{max-width:none;width:100%}.ev .nm{font-size:clamp(52px,15vw,72px)}.vr{width:80px;height:1px;align-self:center}.ev .btn-open{font-size:12px;padding:13px 26px}}
+.btn-open{display:inline-block;padding:clamp(11px,1.6vw,14px) clamp(14px,2.6vw,28px);border:1px solid #f4f2ee;background:transparent;color:#f4f2ee;font-family:'Inter',sans-serif;font-size:clamp(10px,1.3vw,13px);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn-open:hover{background:#f4f2ee;color:#1c0d0e}
+.skipw #welcome{display:none}.skipw body.locked{overflow:auto}
+body.locked{overflow:hidden}
+</style>
+<script>if(/[?&]open=1/.test(location.search))document.documentElement.className+=" skipw"</script>
 </head>
-<body>
+<body class="locked">
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+<div>
+<p id="welcomeTitle" style="margin: 0; font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase">You are invited</p>
+<p style="margin: 14px 0 0; font-family: 'Italiana', serif; font-size: clamp(18px, 2.4vw, 26px); letter-spacing: 0.2em">29 · 12 · 2026</p>
+<div class="btns">
+<div class="ev">
+<p class="k">Wedding</p>
+<h2 class="nm">Jomet &amp; Josna</h2>
+<button id="openInv" class="btn-open" type="button">Wedding invitation</button>
+</div>
+<div class="vr" aria-hidden="true"></div>
+<div class="ev">
+<p class="k">✝ Holy Baptism ✝</p>
+<h2 class="nm">Izin Johney Jins</h2>
+<a class="btn-open" href="baptism.html?open=1">Baptism invitation</a>
+</div>
+</div>
+</div>
+</div>
 <div style="width: 100%; min-height: 100vh; background: #f4f2ee">
 
 <!-- NAVBAR -->
@@ -34,8 +72,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 <a href="#home" style="font-family: 'Allison', cursive; font-size: 46px; color: #f4f2ee; text-decoration: none; line-height: 1">J &amp; J</a>
 <div class="nl" style="align-items: center; gap: 32px; font-size: 15px; letter-spacing: 0.04em">
 <a href="#story" style="color: #e8dfd6; text-decoration: none">Our story</a>
-<!-- <a href="#baptism" style="color: #e8dfd6; text-decoration: none">Baptism</a>
-<a href="#gallery" style="color: #e8dfd6; text-decoration: none">Gallery</a> -->
+<a href="baptism.html" style="color: #e8dfd6; text-decoration: none">Baptism</a>
+<!-- <a href="#gallery" style="color: #e8dfd6; text-decoration: none">Gallery</a> -->
 <a href="#journey" style="color: #e8dfd6; text-decoration: none">Journey</a>
 <a href="#events" style="background: #7a1416; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 500">Ceremony</a>
 </div>
@@ -45,8 +83,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 </nav>
 <div id="mnav" hidden style="display: flex; flex-direction: column; padding: 8px 24px 20px; gap: 4px">
 <a href="#story" style="color: #e8dfd6; text-decoration: none; padding: 12px 0">Our story</a>
-<a href="#baptism" style="color: #e8dfd6; text-decoration: none; padding: 12px 0">Baptism</a>
-<a href="#gallery" style="color: #e8dfd6; text-decoration: none; padding: 12px 0">Gallery</a>
+<a href="baptism.html" style="color: #e8dfd6; text-decoration: none; padding: 12px 0">Baptism</a>
 <a href="#journey" style="color: #e8dfd6; text-decoration: none; padding: 12px 0">Journey</a>
 <a href="#events" style="background: #7a1416; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 999px; text-align: center; margin-top: 8px">Ceremony</a>
 </div>
@@ -273,6 +310,12 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   evs.forEach(function(t){window.addEventListener(t,first,{capture:true,passive:true})});
   a.addEventListener('play',function(){evs.forEach(function(t){window.removeEventListener(t,first,true)})},{once:true});
   btn.addEventListener('click',function(){if(a.paused){userPaused=false;a.play()}else{userPaused=true;a.pause()}});
+  var w=document.getElementById('welcome'),ob=document.getElementById('openInv');
+  if(/[?&]open=1/.test(location.search)){w.remove();document.body.classList.remove('locked');history.replaceState(null,'',location.pathname+location.hash)}
+  else ob.focus();
+  ob.addEventListener('click',function(){userPaused=false;a.currentTime=0;tryPlay();
+    w.classList.add('gone');document.body.classList.remove('locked');
+    setTimeout(function(){w.remove()},900)});
 })();
 </script>
 </body>

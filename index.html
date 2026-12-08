@@ -252,5 +252,28 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.hidden=true;b.setAttribute('aria-expanded','false')})});
 })();
 </script>
+<audio id="bgm" src="assets/wedding-song.mp3" loop preload="auto" autoplay></audio>
+<button id="musicBtn" type="button" aria-label="Pause music" aria-pressed="true" style="position: fixed; right: 18px; bottom: 18px; z-index: 1000; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.6); background: rgba(31,20,20,0.75); color: #f4f2ee; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 0">
+<svg id="musicOn" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+<svg id="musicOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display: none"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" fill="currentColor" stroke="none"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+</button>
+<script>
+(function(){
+  var a=document.getElementById('bgm'),btn=document.getElementById('musicBtn'),
+      on=document.getElementById('musicOn'),off=document.getElementById('musicOff'),userPaused=false;
+  a.volume=0.5;
+  function sync(){var p=!a.paused;on.style.display=p?'':'none';off.style.display=p?'none':'';
+    btn.setAttribute('aria-pressed',String(p));btn.setAttribute('aria-label',p?'Pause music':'Play music')}
+  a.addEventListener('play',sync);a.addEventListener('pause',sync);
+  function tryPlay(){if(!userPaused&&a.paused){var r=a.play();if(r&&r.catch)r.catch(function(){})}}
+  tryPlay();sync();
+  // Browsers block autoplay with sound until the visitor interacts, so start on first interaction.
+  var evs=['pointerdown','keydown','touchstart','click'];
+  function first(e){if(e&&btn.contains(e.target))return;tryPlay()}
+  evs.forEach(function(t){window.addEventListener(t,first,{capture:true,passive:true})});
+  a.addEventListener('play',function(){evs.forEach(function(t){window.removeEventListener(t,first,true)})},{once:true});
+  btn.addEventListener('click',function(){if(a.paused){userPaused=false;a.play()}else{userPaused=true;a.pause()}});
+})();
+</script>
 </body>
 </html>
